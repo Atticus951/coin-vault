@@ -525,7 +525,7 @@ const CMAP={};
 function commemSeries(id,name,label,progs,comp,cg){
   const items={},short={},groups=[],order=[],keys=[],metals=new Set();
   progs.forEach(p=>{const ks=[];p.order.forEach(k=>{const sp=k.indexOf(' ');const nk=sp<0?k+' '+p.name:k.slice(0,sp)+' '+p.name+k.slice(sp);items[nk]=p.items[k];short[nk]=k;ks.push(nk);order.push(nk);CMAP[p.id+'|'+k]=nk;metals.add(CMSPEC[p.items[k][0]].m);if((p.keys||[]).includes(k))keys.push(nk)});groups.push({t:p.name,y:p.years,keys:ks});CMAP[p.id]=id});
-  const yrs=progs.map(p=>parseInt(p.years));
+  const yrs=progs.flatMap(p=>(p.years.match(/\d{4}/g)||[]).map(Number));
   SERIES.push({id,name,den:label,metal:metals.has('gold')?'gold':'silver',metals:[...metals],years:`${Math.min(...yrs)}–${Math.max(...yrs)}`,comp,items,short,groups,dates:Object.fromEntries(order.map(k=>[k,null])),order,unit:'coins',defGrade:cg||'MS-69',cg,keys:new Set(keys),search:progs.map(p=>p.name).join(' ')});
 }
 commemSeries('modcommem','Modern Commemoratives','CM',COMMEM,`${COMMEM.length} programs, 1982 to today`);
