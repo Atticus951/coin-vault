@@ -32,7 +32,7 @@ header.top{position:sticky;top:0;z-index:5;padding:calc(10px + env(safe-area-ins
 header.top .in{max-width:728px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px;min-height:40px}
 #hLeft{justify-self:start}#hAdd{justify-self:end}
 header.top h1{margin:0;display:flex;justify-content:center;line-height:0}
-header.top h1 svg{width:min(62vw,250px);height:auto;overflow:visible;filter:drop-shadow(0 1px 0 rgba(0,0,0,.6))}
+header.top h1 .logo{width:44px;height:44px;border-radius:50%;display:block;box-shadow:0 2px 8px rgba(0,0,0,.55),0 0 0 .5px rgba(217,180,90,.35)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 header.top.scrolled h1{opacity:1}
 .hbtn{min-width:44px;height:36px;border:0;background:none;color:var(--blue);font-size:17px;cursor:pointer;padding:0 6px;border-radius:10px}
@@ -44,6 +44,9 @@ section.view{display:none}section.view.on{display:block;animation:fade .25s ease
 .card{background:var(--card);border-top:1px solid rgba(255,255,255,.04);border-radius:18px;box-shadow:var(--sh);overflow:hidden}
 .pad{padding:18px}
 .hero .lbl{color:var(--ink2);font-size:13px}
+.hero.pad{padding:12px 16px}
+.hero .big{font-size:clamp(30px,8vw,38px)!important;margin:2px 0 4px!important}
+.hero .mbar{margin:10px 0 8px}
 .hero{background:linear-gradient(150deg,#1c1c1f 0%,#121214 60%,#17140d 100%);box-shadow:0 0 0 1px rgba(217,180,90,.22),0 14px 34px rgba(0,0,0,.55)}
 .hero .big{background:var(--goldgrad);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:clamp(36px,10vw,48px);font-weight:700;letter-spacing:-.025em;line-height:1.05;margin:4px 0 6px;font-variant-numeric:tabular-nums}
 .hero .meta{display:flex;flex-wrap:wrap;gap:4px 14px;color:var(--ink2);font-size:14px}
@@ -56,6 +59,9 @@ section.view{display:none}section.view.on{display:block;animation:fade .25s ease
 .search input{width:100%;height:40px;border:0;border-radius:11px;background:var(--fill);padding:0 12px 0 36px;font-size:16px;outline:none}
 .search input:focus{box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 35%,transparent)}
 .search svg{position:absolute;left:11px;top:11px;width:18px;height:18px;color:var(--ink2)}
+#v-series{padding-bottom:64px}
+.sqbar{position:fixed;left:0;right:0;bottom:calc(50px + env(safe-area-inset-bottom));z-index:5;padding:8px 16px;background:var(--glass);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-top:.5px solid var(--line)}
+.sqbar .search{max-width:728px;margin:0 auto}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:none;height:34px;padding:0 14px;border-radius:17px;border:0;background:var(--card);box-shadow:var(--sh);font-size:14px;font-weight:500;cursor:pointer;white-space:nowrap}
@@ -90,6 +96,9 @@ nav.tabs .in{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));width:10
 .tab svg{width:24px;height:24px}
 .nw{display:flex;gap:12px;align-items:center;padding:10px 14px;text-decoration:none;color:inherit;border-bottom:.5px solid var(--line)}
 .nw:last-child{border-bottom:0}
+.nw .rd{flex:none;width:20px;margin-right:-4px;display:flex;justify-content:center;color:var(--gold)}
+.nw .rd svg{width:18px;height:18px}
+.nw.read .nh{color:var(--ink2);font-weight:500}
 .nw .ni{flex:none;width:76px;height:76px;border-radius:12px;object-fit:cover;background:#1b1b1e;box-shadow:inset 0 0 0 .5px var(--line)}
 .nw .nf{flex:none;width:76px;height:76px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-family:Domitian,Palatino,serif;font-weight:700;font-size:22px;letter-spacing:.04em;color:#1a1406;background:var(--goldgrad)}
 .nw .nf.cw{background:linear-gradient(145deg,#eef0f3,#9aa1ab)}
@@ -262,11 +271,7 @@ textarea.paste{width:100%;min-height:120px;border:0;border-radius:12px;backgroun
 
 <header class="top" id="top"><div class="in">
   <button class="hbtn" id="hLeft" aria-label="Reorder series" style="visibility:hidden">Edit</button>
-  <h1><span class="sr" id="hTitle">Collection</span><svg viewBox="0 0 300 58" role="img" aria-label="Coin Vault">
-    <defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6e3a4"/><stop offset=".5" stop-color="#d9b45a"/><stop offset="1" stop-color="#9c7322"/></linearGradient>
-    <path id="arc" d="M10,20 A 300 300 0 0 0 290,20"/></defs>
-    <text font-family="Domitian,Palatino,serif" font-weight="700" font-size="26" letter-spacing="6" fill="url(#lg)"><textPath href="#arc" startOffset="50%" text-anchor="middle" dy="0">COIN&#160;&#160;VAULT</textPath></text>
-  </svg></h1>
+  <h1><span class="sr" id="hTitle">Collection</span><img class="logo" src="icon-180.png" alt="Coin Vault" width="44" height="44"></h1>
   <button class="hbtn plus" id="hAdd" aria-label="Add coin">+</button>
 </div></header>
 
@@ -276,7 +281,9 @@ textarea.paste{width:100%;min-height:120px;border:0;border-radius:12px;backgroun
   <h2 class="lt">Collection</h2>
   <div id="storeWarn" hidden class="card pad" style="margin-bottom:12px;box-shadow:0 0 0 1px rgba(255,107,91,.45);font-size:14px;color:var(--ink2)"><b style="color:var(--red)">This screen can't save to your phone.</b> Anything you add here (coins, photos) disappears when you close it. Open Coin Vault from Safari or your Home Screen icon instead — see Settings › Add to your Home Screen.</div>
   <div class="card pad hero" id="summary"></div>
-  <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search year, series, metal, grade, notes" autocomplete="off"></div>
+  <div class="seg" id="cviews" style="margin-top:12px"><button data-cv="list">List</button><button data-cv="grid">Grid</button><button data-cv="viewer">Viewer</button></div>
+  <div id="coinList"></div>
+  <div class="search" style="margin-top:18px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search year, series, metal, grade, notes" autocomplete="off"></div>
   <div class="chips" id="metalChips"></div>
   <div class="row2">
     <select class="pill" id="fSeries" aria-label="Filter by series"></select>
@@ -284,19 +291,16 @@ textarea.paste{width:100%;min-height:120px;border:0;border-radius:12px;backgroun
       <option value="value">Highest value</option><option value="year">Oldest first</option><option value="added">Recently added</option><option value="name">Series A–Z</option><option value="myorder">My series order</option>
     </select>
   </div>
-  <div id="bkNag" hidden class="card pad" style="margin-bottom:12px;box-shadow:0 0 0 1px rgba(217,180,90,.35);display:flex;gap:12px;align-items:center"><div style="flex:1;font-size:15px;color:var(--ink2)"><b style="color:var(--ink)">Time for a backup.</b> <span id="bkNagTx"></span></div><button class="btn" id="bkNagBtn" style="min-height:40px;padding:0 14px">Back up</button></div>
-  <div class="seg" id="cviews" style="margin-top:0"><button data-cv="list">List</button><button data-cv="grid">Grid</button><button data-cv="viewer">Viewer</button></div>
-  <div id="coinList"></div>
+  <div id="bkNag" hidden class="card pad" style="margin-top:6px;margin-bottom:12px;box-shadow:0 0 0 1px rgba(217,180,90,.35);display:flex;gap:12px;align-items:center"><div style="flex:1;font-size:15px;color:var(--ink2)"><b style="color:var(--ink)">Time for a backup.</b> <span id="bkNagTx"></span></div><button class="btn" id="bkNagBtn" style="min-height:40px;padding:0 14px">Back up</button></div>
 </section>
 
 <!-- SERIES -->
 <section class="view" id="v-series">
-  <h2 class="lt">The Album</h2>
-  <p class="sub">Grouped by type. Open a series and swipe left or right to turn the page.</p>
-  <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="sq" type="search" placeholder="Search — Peace, Morgan, Kangaroo, Panda…" autocomplete="off"></div>
+  <p class="sub" style="margin-top:14px">Grouped by type. Open a series and swipe left or right to turn the page.</p>
   <div class="chips" id="sMetalChips"></div>
   <div id="seriesList"></div>
   <p class="note">Values are approximate retail estimates for typical coins, never below current melt value. Check them against your 2027 Red Book (retail) and Blue Book (dealer buy) and enter book values on any coin to override.</p>
+  <div class="sqbar" id="sqBar"><div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="sq" type="search" placeholder="Search — Peace, Morgan, Kangaroo, Panda…" autocomplete="off"></div></div>
 </section>
 
 <!-- MINT -->
@@ -1605,11 +1609,30 @@ function renderNews(){
   const items=NEWS.items.filter(n=>new Date(n.d)>=cut&&(src==='all'||n.s===src));
   $('#newsStamp').textContent=`Updated ${new Date(NEWS.asOf+'T12:00').toLocaleDateString('en-US',{month:'long',day:'numeric'})} · ${items.length} article${items.length===1?'':'s'}`;
   $('#newsList').innerHTML=items.length?`<div class="list">${items.map(n=>{const S=NSRC[n.s];const ph=`<div class="nf ${n.s}">${S.a}</div>`;
-    return `<a class="nw" href="${esc(n.u)}" target="_blank" rel="noopener">${n.i?`<img class="ni" src="${esc(n.i)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='${ph.replace(/"/g,'&quot;')}'">`:ph}<div class="nt"><div class="nh">${esc(n.t)}</div><div class="ns"><b>${S.n}</b> · ${nDate(n.d)}</div></div></a>`}).join('')}</div>`:'<div class="card empty">No articles in the last 30 days.</div>';
+    const rd=readNews.has(n.u);return `<a class="nw${rd?' read':''}" href="${esc(n.u)}" data-nu="${esc(n.u)}" target="_blank" rel="noopener"><span class="rd" aria-label="${rd?'Read':''}">${rd?CHECK:''}</span>${n.i?`<img class="ni" src="${esc(n.i)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='${ph.replace(/"/g,'&quot;')}'">`:ph}<div class="nt"><div class="nh">${esc(n.t)}</div><div class="ns"><b>${S.n}</b> · ${nDate(n.d)}</div></div></a>`}).join('')}</div>`:'<div class="card empty">No articles in the last 30 days.</div>';
 }
+const CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+let readNews=new Set();try{readNews=new Set(JSON.parse(localStorage.getItem('cv_read')||'[]'))}catch(e){}
+function markRead(u){if(readNews.has(u))return;readNews.add(u);const keep=new Set(NEWS.items.map(n=>n.u));try{localStorage.setItem('cv_read',JSON.stringify([...readNews].filter(x=>keep.has(x)).slice(-500)))}catch(e){}}
+$('#newsList').addEventListener('click',e=>{const a=e.target.closest('[data-nu]');if(!a)return;markRead(a.dataset.nu);a.classList.add('read');const r=a.querySelector('.rd');if(r){r.innerHTML=CHECK;r.setAttribute('aria-label','Read')}});
 $('#newsSrc').onclick=e=>{const b=e.target.closest('[data-ns]');if(!b)return;ui.nsrc=b.dataset.ns;renderNews()};
 $('#newsRefresh').onclick=()=>refreshNews();
-function refreshNews(){toast('Checking for new articles…');setTimeout(()=>location.reload(),350)}
+let newsBusy=false;
+async function refreshNews(){
+  if(newsBusy)return;newsBusy=true;const b=$('#newsRefresh');b.disabled=true;b.textContent='Checking…';
+  try{
+    const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),10000);
+    const r=await fetch('./index.html?news='+Date.now(),{cache:'no-store',signal:ctl.signal});clearTimeout(to);
+    const t=await r.text();const blk=(t.split('/*NEWS-START*/')[1]||'').split('/*NEWS-END*/')[0];
+    const asOf=(blk.match(/asOf\s*:\s*"([^"]+)"/)||[])[1];const im=blk.match(/items\s*:\s*(\[[\s\S]*\])\s*\}\s*;?\s*$/);
+    const items=im&&JSON.parse(im[1]);
+    if(!asOf||!Array.isArray(items))throw 0;
+    const had=new Set(NEWS.items.map(n=>n.u));const nNew=items.filter(n=>!had.has(n.u)).length;
+    NEWS.asOf=asOf;NEWS.items=items;renderNews();
+    toast(nNew?`${nNew} new stor${nNew===1?'y':'ies'}`:'You’re up to date');
+  }catch(e){toast("Couldn't check for new stories. Try again when you're online.")}
+  newsBusy=false;b.disabled=false;b.textContent='Check for new articles';
+}
 
 /* ===================== Spot ===================== */
 const SPOTK=[['gold','Au','oz','https://www.kitco.com/charts/gold'],['silver','Ag','oz','https://www.kitco.com/charts/silver'],['platinum','Pt','oz','https://www.kitco.com/charts/platinum'],['palladium','Pd','oz','https://www.kitco.com/charts/palladium'],['copper','Cu','lb','https://www.kitco.com/price/base-metals/copper'],['nickel','Ni','lb','https://www.kitco.com/price/base-metals/nickel']];
@@ -1644,7 +1667,7 @@ $('#spotLive').onclick=refreshSpot;
   const set=(d,a)=>{P.style.transition=a?'transform .25s,opacity .25s':'none';P.style.opacity=Math.min(1,d/60);P.style.transform=`translate(-50%,${Math.min(d,90)-60}px) rotate(${d*3}deg)`};
   document.addEventListener('touchstart',e=>{if(on()&&window.scrollY<=0&&e.touches.length===1&&!$('#sheet').classList.contains('on')){y0=e.touches[0].clientY;dy=0}else y0=null},{passive:true});
   document.addEventListener('touchmove',e=>{if(y0==null)return;dy=e.touches[0].clientY-y0;if(dy>0&&window.scrollY<=0)set(dy*.6,false);else{y0=null;set(0,true)}},{passive:true});
-  document.addEventListener('touchend',async()=>{if(y0==null)return;y0=null;if(dy*.6>=60){P.classList.add('spin');set(70,true);if(ui.tab==='spot')await refreshSpot();else{refreshNews();return}P.classList.remove('spin')}set(0,true)});
+  document.addEventListener('touchend',async()=>{if(y0==null)return;y0=null;if(dy*.6>=60){P.classList.add('spin');set(70,true);await (ui.tab==='spot'?refreshSpot():refreshNews());P.classList.remove('spin')}set(0,true)});
 })();
 
 /* ===================== Backup ===================== */
@@ -1795,7 +1818,7 @@ function render(){
 $('#tabs').onclick=e=>{const b=e.target.closest('.tab');if(b){try{history.replaceState(null,'','#'+b.dataset.tab)}catch(err){}show(b.dataset.tab)}};
 window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
 window.addEventListener('scroll',()=>$('#top').classList.toggle('scrolled',window.scrollY>40),{passive:true});
-$('#hLeft').onclick=()=>{ui.editS=!ui.editS;const hl=$('#hLeft');hl.textContent=ui.editS?'Done':'Reorder';hl.style.fontWeight=ui.editS?'600':'';$('#sq').parentElement.hidden=ui.editS;renderSeries()};
+$('#hLeft').onclick=()=>{ui.editS=!ui.editS;const hl=$('#hLeft');hl.textContent=ui.editS?'Done':'Reorder';hl.style.fontWeight=ui.editS?'600':'';$('#sqBar').hidden=ui.editS;renderSeries()};
 $('#hAdd').onclick=()=>ui.tab==='mint'?releaseForm():coinForm();
 $('#addRel').onclick=()=>releaseForm();
 $('#q').oninput=e=>{ui.q=e.target.value;renderCollection()};
